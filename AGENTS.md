@@ -44,5 +44,8 @@
 - Antes de editar, revisar `git status` y conservar cambios ajenos; hacer cambios pequeños y relacionados con una sola tarea.
 - Mantener aportes reales, frecuentes y verificables de ambos integrantes desde sus propias cuentas.
 - No fabricar autoría, reescribir el historial ni concentrar todo el trabajo en una sola cuenta.
-- No subir contraseñas, tokens ni credenciales. No hacer `push`, merge ni reescribir historial sin solicitud explícita.
+- No subir contraseñas, tokens ni credenciales.
+- Después de cada cambio de archivos solicitado y verificado, crear un commit con los archivos de esa tarea y hacer `push` a la rama actual. Esta regla constituye autorización permanente para esos `push`.
+- Si el `push` falla, conservar el commit local, investigar la causa y comunicar el estado.
+- No hacer merge, amend, rebase, `push --force` ni reescribir historial sin solicitud explícita.
 - La entrega requiere el historial `.git`, código, `pom.xml`, FXML/CSS, SQL, MER y URL del repositorio privado con el docente invitado.

@@ -17,6 +17,7 @@ Este documento reúne la evolución del proyecto para facilitar la entrega, la d
 | 2026-11-25 | Usar MySQL mediante JDBC | Cumple la persistencia relacional exigida | Confirmada |
 | 2026-11-25 | Aplicar MVC, Repository y DAO | Mantiene separadas la interfaz, el negocio y la persistencia | Confirmada |
 | 2026-11-25 | Mantener instrucciones comunes en `AGENTS.md` | Permite que ambos agentes trabajen con las mismas reglas | Implementada |
+| 2026-11-25 | Hacer commit y push después de cada cambio de archivos | Mantiene GitHub actualizado para ambos integrantes y agentes | Confirmada |
 
 ## Arquitectura
 
@@ -64,6 +65,12 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, búsqueda mie
 - Se creó `AGENTS.md` con el stack, restricciones, arquitectura, verificación y reglas de colaboración.
 - Se publicó el primer commit en la rama `main`.
 - Se creó esta documentación continua para registrar la evolución del proyecto.
+
+### 2026-11-25 Publicación continua en GitHub
+
+- Se autorizó de forma permanente crear un commit y hacer `push` después de cada cambio de archivos solicitado y verificado.
+- Cada commit debe incluir únicamente los archivos relacionados con la tarea realizada.
+- Los cambios de historial, merges y `push --force` siguen requiriendo una solicitud explícita.
 
 ## Pendientes
 
