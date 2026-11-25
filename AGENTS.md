@@ -33,6 +33,12 @@
 - Comprobar crear/listar, actualizar/eliminar, entradas inválidas, reglas por clase hija, búsqueda, navegación y persistencia tras reiniciar.
 - Verificar que el proyecto arranca con Java 21 y Maven antes de declarar una tarea terminada.
 
+## Documentación continua
+
+- Después de cada cambio importante, actualizar `docs/DOCUMENTACION_PROYECTO.md` con la fecha, objetivo, cambios, decisiones, archivos afectados y verificación realizada.
+- Mantener al día las secciones de arquitectura, funciones, base de datos, interfaz, pruebas, pendientes y preparación de la defensa.
+- Registrar únicamente hechos comprobados. No incluir secretos ni atribuir trabajo a una persona distinta de quien lo realizó.
+
 ## Git y colaboración
 
 - Antes de editar, revisar `git status` y conservar cambios ajenos; hacer cambios pequeños y relacionados con una sola tarea.
