@@ -2,9 +2,22 @@
 
 ## Estado y alcance
 
-- El caso de negocio aún no está asignado. No inventar nombres, entidades, atributos, reglas, esquema SQL ni vistas definitivas.
-- No convertir supuestos en requisitos. Pedir confirmación si una decisión cambia el diseño o la evaluación.
-- Adaptar ejemplos como `Curso` al dominio real; nunca tratarlos como nombres exigidos.
+- El caso asignado es AudioNorte, un sistema de escritorio para gestionar solicitudes de producción sonora de tipo `Grabacion` y `Mezcla`.
+- Implementar únicamente las variantes R1 e I4. R2, R3, R4, I1, I2 e I3 son referencias y no deben implementarse.
+- No convertir supuestos en requisitos. Pedir confirmación si una decisión no está resuelta por el caso o cambia el diseño evaluado.
+
+## Modelo de dominio AudioNorte
+
+- `OrdenAudio` es abstracta y contiene código, descripción, cantidad de sesiones, estado y referencia obligatoria a `Artista`.
+- `Grabacion` agrega pistas entre 1 y 500 y formato `MONO` o `ESTEREO`. Su valor es sesiones × pistas × tarifa, con $50 para mono y $150 para estéreo.
+- `Mezcla` agrega género `VOZ` o `INSTRUMENTAL` y entrega `DIGITAL` o `MASTERIZADA`. Su valor es sesiones × (tarifa de género + recargo de entrega): $2.000 o $3.500, más $0 o $500.
+- `Grabacion` y `Mezcla` heredan de `OrdenAudio`, redefinen `calcularValor()` e implementan `Resumible.obtenerResumen()`.
+- `Artista` usa código `ENT-` seguido de cuatro dígitos, nombre obligatorio y correo válido. Un artista tiene cero o muchas órdenes; cada orden pertenece a un artista.
+- El código de orden usa `AUD-` seguido de cuatro dígitos, es único entre subtipos e inmutable después del registro.
+- Toda orden inicia en `PENDIENTE`. R1 solo permite `PENDIENTE` → `EN_PROCESO` → `FINALIZADA`; una orden finalizada no se edita ni elimina.
+- La cantidad de sesiones debe estar entre 1 y 100. Usar excepciones específicas para validación y persistencia.
+- Usar únicamente datos ficticios para artistas, correos y registros de prueba; no incorporar datos personales reales ni servicios externos.
+- Mantener actualizado `docs/DIAGRAMA_CLASES.md` si cambia el modelo.
 
 ## Stack acordado
 
@@ -16,9 +29,12 @@
 
 ## Requisitos funcionales y POO
 
-- Incluir clase abstracta y clases derivadas, herencia, interfaz, polimorfismo, excepciones específicas y cálculos o reglas de negocio.
-- Implementar CRUD completo, búsqueda mientras se escribe, navegación, validaciones comprensibles, `TableView` y `ObservableList`.
-- Al seleccionar una fila, cargar sus datos en el formulario; tras cada operación, sincronizar tabla y lista observable.
+- Registrar órdenes en una vista secundaria, seleccionando un artista existente o registrándolo durante el ingreso.
+- Implementar CRUD completo y búsqueda en tiempo real por código de orden o nombre del artista con `TableView` y `ObservableList`.
+- Al seleccionar una fila, cargar sus datos en el formulario. Bloquear el código durante la edición y permitir cancelar sin cambios.
+- Habilitar únicamente los campos del subtipo seleccionado y no procesar valores de campos deshabilitados.
+- Confirmar antes de eliminar e informar cuando no exista una selección.
+- I4 muestra permanentemente la cantidad total de órdenes y la suma de sus valores, actualizadas después de cada operación.
 - Persistir los registros en la base relacional. No usar TXT, JSON ni memoria como persistencia definitiva.
 
 ## Límites de arquitectura y datos

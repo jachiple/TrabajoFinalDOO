@@ -4,7 +4,8 @@ Este documento reúne la evolución del proyecto para facilitar la entrega, la d
 
 ## Estado actual
 
-- Caso de negocio pendiente de asignación por el docente.
+- Caso asignado: AudioNorte, sistema de gestión para un estudio de producción sonora.
+- Variantes asignadas: R1 e I4.
 - Aplicación de escritorio prevista con Java 21, JavaFX, Maven y MySQL.
 - Arquitectura acordada con MVC, Repository y DAO.
 - Repositorio privado configurado para el trabajo de dos integrantes.
@@ -18,6 +19,8 @@ Este documento reúne la evolución del proyecto para facilitar la entrega, la d
 | 2026-11-25 | Aplicar MVC, Repository y DAO | Mantiene separadas la interfaz, el negocio y la persistencia | Confirmada |
 | 2026-11-25 | Mantener instrucciones comunes en `AGENTS.md` | Permite que ambos agentes trabajen con las mismas reglas | Implementada |
 | 2026-11-25 | Hacer commit y push después de cada cambio de archivos | Mantiene GitHub actualizado para ambos integrantes y agentes | Confirmada |
+| 2026-11-28 | Implementar el caso AudioNorte con variantes R1 e I4 | Es la asignación oficial indicada en el documento del caso | Confirmada |
+| 2026-11-28 | Modelar `OrdenAudio`, `Grabacion`, `Mezcla`, `Artista` y `Resumible` | Representa la jerarquía, relación e interfaz exigidas | Confirmada |
 
 ## Arquitectura
 
@@ -36,7 +39,17 @@ Responsabilidades previstas
 - `conexion` abrirá conexiones JDBC.
 - `exception` contendrá excepciones propias de validación y persistencia.
 
-La estructura definitiva se completará cuando el docente entregue el caso de negocio.
+El modelo y las dependencias propuestas están documentados en [el diagrama UML de clases](DIAGRAMA_CLASES.md).
+
+## Modelo de dominio
+
+- `OrdenAudio` es la clase abstracta con código, descripción, sesiones, estado y artista.
+- `Grabacion` agrega cantidad de pistas y formato; calcula el valor según tarifa mono o estéreo.
+- `Mezcla` agrega género y tipo de entrega; calcula el valor sumando tarifa y recargo.
+- `Resumible` define `obtenerResumen()` para ambos subtipos.
+- `Artista` se relaciona con cero o muchas órdenes y cada orden pertenece a un artista.
+- R1 controla el avance secuencial de estados y bloquea edición y eliminación al finalizar.
+- I4 exige mostrar cantidad total de órdenes y suma de valores después de cada operación.
 
 ## Funciones implementadas
 
@@ -44,11 +57,11 @@ Aún no hay funciones de la aplicación implementadas. Cuando se agregue una fun
 
 ## Base de datos
 
-MySQL es la base seleccionada. Quedan pendientes el MER, las tablas, relaciones, restricciones y el script de creación y población hasta conocer el dominio.
+MySQL es la base seleccionada. El MER debe representar `Artista`, `OrdenAudio` y sus subtipos sin perder atributos, con relación 1:N, unicidad de códigos y restricciones coherentes. Quedan pendientes el diseño físico y el script de creación y población.
 
 ## Interfaz
 
-La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, búsqueda mientras se escribe, navegación, validaciones y CSS propio. Las pantallas y campos definitivos dependen del caso asignado.
+La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, CSS propio y formularios secundarios. Debe buscar por código de orden o nombre de artista, activar campos según el subtipo y mostrar permanentemente la cantidad y el valor total de las órdenes.
 
 ## Pruebas y verificaciones
 
@@ -56,6 +69,8 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, búsqueda mie
 | --- | --- | --- |
 | 2026-11-25 | Reglas compartidas del repositorio | `AGENTS.md` creado y publicado en `main` |
 | 2026-11-25 | Requisitos del documento maestro | Siete páginas revisadas y requisitos incorporados a las reglas compartidas |
+| 2026-11-28 | Caso AudioNorte | Seis páginas revisadas; dominio, reglas, requisitos y variantes R1 e I4 identificados |
+| 2026-11-28 | Diagrama UML de clases | Jerarquía, interfaz, relación, enumeraciones y capas técnicas documentadas |
 
 ## Historial de trabajo
 
@@ -72,12 +87,19 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, búsqueda mie
 - Cada commit debe incluir únicamente los archivos relacionados con la tarea realizada.
 - Los cambios de historial, merges y `push --force` siguen requiriendo una solicitud explícita.
 
+### 2026-11-28 Análisis del caso AudioNorte
+
+- Se reemplazó el estado pendiente por el caso de negocio definitivo AudioNorte.
+- Se identificaron las clases `OrdenAudio`, `Grabacion`, `Mezcla` y `Artista`, además de la interfaz `Resumible`.
+- Se incorporaron las fórmulas de cálculo, validaciones, relación 1:N y estados de las órdenes.
+- Se limitaron las variantes a R1 e I4, tal como indica la asignación.
+- Se creó el diagrama UML de clases y se actualizaron las reglas compartidas para los agentes.
+
 ## Pendientes
 
-- Incorporar el caso de negocio y la variante asignada por el docente.
-- Definir nombre del sistema, entidades, atributos y reglas de negocio.
 - Definir versión de JavaFX y dependencias Maven.
-- Crear el MER y el script SQL.
+- Convertir el modelo UML en clases Java y ajustar detalles durante la implementación.
+- Crear el MER normalizado y el script SQL para AudioNorte.
 - Implementar modelo, persistencia, interfaz y pruebas de aceptación.
 - Registrar el usuario del docente como colaborador cuando sea informado.
 
@@ -85,7 +107,10 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, búsqueda mie
 
 Esta sección se completará con ejemplos reales del proyecto. Ambos integrantes deberán poder explicar
 
-- la clase abstracta, las clases derivadas, las interfaces y el polimorfismo
+- por qué `OrdenAudio` es abstracta y cómo `Grabacion` y `Mezcla` calculan valores polimórficamente
+- cómo `Resumible` define un contrato distinto de las interfaces DAO
+- la relación entre `Artista` y sus órdenes y las validaciones de códigos
+- cómo R1 controla los estados y cómo I4 calcula los totales
 - el flujo entre FXML, Controller, Repository, DAO y MySQL
 - el uso de `TableView`, `ObservableList`, JDBC, `PreparedStatement` y `ResultSet`
 - el MER, las claves primarias y foráneas y las relaciones

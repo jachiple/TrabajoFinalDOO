@@ -1,0 +1,199 @@
+@startuml
+!pragma layout smetana
+title AudioNorte Diagrama UML de clases
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #0F766E
+  FontColor #0F172A
+}
+skinparam interface {
+  BackgroundColor #ECFDF5
+  BorderColor #0F766E
+}
+skinparam enum {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+package "Dominio" {
+  interface Resumible {
+    + obtenerResumen(): String
+  }
+
+  abstract class OrdenAudio {
+    - codigo: String {readOnly}
+    - descripcion: String
+    - cantidadSesiones: int
+    - estado: EstadoOrden
+    - artista: Artista
+    + calcularValor(): long {abstract}
+    + avanzarEstado(): void
+    + puedeModificarse(): boolean
+    + validar(): void
+  }
+
+  class Grabacion {
+    - pistas: int
+    - formato: FormatoGrabacion
+    + calcularValor(): long
+    + obtenerResumen(): String
+    + validar(): void
+  }
+
+  class Mezcla {
+    - genero: GeneroMezcla
+    - entrega: TipoEntrega
+    + calcularValor(): long
+    + obtenerResumen(): String
+    + validar(): void
+  }
+
+  class Artista {
+    - codigo: String {readOnly}
+    - nombre: String
+    - correo: String
+    + validar(): void
+  }
+
+  enum EstadoOrden {
+    PENDIENTE
+    EN_PROCESO
+    FINALIZADA
+  }
+
+  enum FormatoGrabacion {
+    MONO
+    ESTEREO
+  }
+
+  enum GeneroMezcla {
+    VOZ
+    INSTRUMENTAL
+  }
+
+  enum TipoEntrega {
+    DIGITAL
+    MASTERIZADA
+  }
+
+  class ValidacionException <<exception>>
+}
+
+package "Persistencia y aplicación" {
+  interface OrdenAudioDAO {
+    + listar(): List<OrdenAudio>
+    + buscarPorCodigo(codigo: String): Optional<OrdenAudio>
+    + buscarPorArtista(nombre: String): List<OrdenAudio>
+    + insertar(orden: OrdenAudio): void
+    + actualizar(orden: OrdenAudio): void
+    + eliminar(codigo: String): void
+  }
+
+  interface ArtistaDAO {
+    + listar(): List<Artista>
+    + buscarPorCodigo(codigo: String): Optional<Artista>
+    + insertar(artista: Artista): void
+  }
+
+  class OrdenAudioMySQLDAO
+  class ArtistaMySQLDAO
+
+  class AudioNorteRepository {
+    - ordenAudioDAO: OrdenAudioDAO
+    - artistaDAO: ArtistaDAO
+    + registrarOrden(orden: OrdenAudio): void
+    + listarOrdenes(): List<OrdenAudio>
+    + buscarOrdenes(criterio: String): List<OrdenAudio>
+    + actualizarOrden(orden: OrdenAudio): void
+    + eliminarOrden(codigo: String): void
+    + avanzarEstado(codigo: String): void
+    + registrarArtista(artista: Artista): void
+    + listarArtistas(): List<Artista>
+    + obtenerCantidadTotal(): int
+    + obtenerValorTotal(): long
+  }
+
+  class ConexionBD {
+    + abrir(): Connection
+    + cerrar(): void
+  }
+
+  class PrincipalController {
+    - repository: AudioNorteRepository
+    + initialize(): void
+    + buscar(): void
+    + editarSeleccionada(): void
+    + eliminarSeleccionada(): void
+    + avanzarEstado(): void
+    + actualizarTablaYTotales(): void
+  }
+
+  class OrdenFormController {
+    - repository: AudioNorteRepository
+    - ordenEditada: OrdenAudio
+    + cargarOrden(orden: OrdenAudio): void
+    + cambiarTipo(): void
+    + guardar(): void
+    + cancelar(): void
+  }
+
+  class PersistenciaException <<exception>>
+}
+
+OrdenAudio <|-- Grabacion
+OrdenAudio <|-- Mezcla
+Resumible <|.. Grabacion
+Resumible <|.. Mezcla
+Artista "1" <-- "0..*" OrdenAudio : pertenece a
+OrdenAudio --> EstadoOrden
+Grabacion --> FormatoGrabacion
+Mezcla --> GeneroMezcla
+Mezcla --> TipoEntrega
+OrdenAudio ..> ValidacionException
+Artista ..> ValidacionException
+
+OrdenAudioDAO <|.. OrdenAudioMySQLDAO
+ArtistaDAO <|.. ArtistaMySQLDAO
+OrdenAudioMySQLDAO --> ConexionBD
+ArtistaMySQLDAO --> ConexionBD
+OrdenAudioMySQLDAO ..> PersistenciaException
+ArtistaMySQLDAO ..> PersistenciaException
+AudioNorteRepository o-- OrdenAudioDAO
+AudioNorteRepository o-- ArtistaDAO
+AudioNorteRepository ..> OrdenAudio
+AudioNorteRepository ..> Artista
+PrincipalController --> AudioNorteRepository
+OrdenFormController --> AudioNorteRepository
+
+note bottom of OrdenAudio
+  Código AUD-#### único e inmutable
+  Sesiones entre 1 y 100
+  Estado inicial PENDIENTE
+  R1 impide editar o eliminar FINALIZADA
+end note
+
+note bottom of Grabacion
+  Pistas entre 1 y 500
+  Valor = sesiones × pistas × tarifa
+  MONO: $50, ESTEREO: $150
+end note
+
+note bottom of Mezcla
+  Valor = sesiones × (tarifa género + recargo)
+  VOZ: $2.000, INSTRUMENTAL: $3.500
+  DIGITAL: $0, MASTERIZADA: $500
+end note
+
+note bottom of AudioNorteRepository
+  I4 mantiene cantidad total y suma de valores
+  actualizadas después de cada operación
+end note
+@enduml
