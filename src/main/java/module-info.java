@@ -1,0 +1,8 @@
+module cl.duoc.audionorte {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+
+    opens cl.duoc.audionorte to javafx.fxml;
+    exports cl.duoc.audionorte;
+}

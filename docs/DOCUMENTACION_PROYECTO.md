@@ -87,6 +87,14 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, CSS propio y 
 - Cada commit debe incluir únicamente los archivos relacionados con la tarea realizada.
 - Los cambios de historial, merges y `push --force` siguen requiriendo una solicitud explícita.
 
+### 2026-11-28 Inicio de clases del modelo
+
+- Se incorporó la base Maven/JavaFX del proyecto.
+- Se agregaron `Artista`, `OrdenAudio` y `EstadoOrden` dentro de `src/main/java/cl/duoc/audionorte/modelo`.
+- `OrdenAudio` ya valida código `AUD-####`, descripción, sesiones, artista y avance secuencial de estados.
+- `Artista` ya valida código `ENT-####`, nombre y correo.
+- La compilación Maven quedó pendiente por falta de resolución local de dependencias antiguas; se verificará nuevamente al disponer del entorno Maven completo.
+
 ### 2026-11-28 Análisis del caso AudioNorte
 
 - Se reemplazó el estado pendiente por el caso de negocio definitivo AudioNorte.
