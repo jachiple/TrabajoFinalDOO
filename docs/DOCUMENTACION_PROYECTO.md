@@ -95,6 +95,12 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, CSS propio y 
 - Se limitaron las variantes a R1 e I4, tal como indica la asignación.
 - Se creó el diagrama UML de clases y se actualizaron las reglas compartidas para los agentes.
 
+### 2026-11-28 Diagrama simplificado del dominio
+
+- Se creó una imagen enfocada en `OrdenAudio`, `Grabacion`, `Mezcla` y `Resumible` para guiar el inicio de la implementación.
+- Se conservaron los atributos, métodos de negocio, relaciones de herencia e implementación y fórmulas principales.
+- Se omitieron las capas de persistencia y aplicación para facilitar la lectura del modelo central.
+
 ## Pendientes
 
 - Definir versión de JavaFX y dependencias Maven.

@@ -2,6 +2,18 @@
 
 El diagrama representa el modelo del caso AudioNorte, sus reglas principales y la propuesta de integración con DAO, Repository y controladores JavaFX.
 
+## Modelo principal para comenzar el desarrollo
+
+Esta versión simplificada muestra únicamente la clase padre, las dos clases hijas y la interfaz de negocio. Omite getters, setters, constructores y capas técnicas para destacar los atributos y métodos propios del dominio.
+
+![Modelo principal de clases de AudioNorte](uml/AudioNorte-Dominio.svg)
+
+El atributo `artista` conserva la referencia obligatoria a `Artista`, aunque esa entidad no se dibuja en esta versión reducida.
+
+La imagen también está disponible en [`PNG`](uml/AudioNorte-Dominio.png) y su fuente editable en [`PlantUML`](uml/AudioNorte-Dominio.puml).
+
+## Modelo completo con arquitectura
+
 ![Diagrama UML de clases de AudioNorte](uml/AudioNorte.svg)
 
 ## Lectura del modelo
@@ -24,4 +36,4 @@ El diagrama representa el modelo del caso AudioNorte, sus reglas principales y l
 - Mezcla con género voz o instrumental y entrega digital o masterizada.
 - Persistencia mediante SQL parametrizado y mapeo al subtipo correcto.
 
-El archivo fuente editable del diagrama está en [`uml/AudioNorte.puml`](uml/AudioNorte.puml).
+El archivo fuente editable del modelo completo está en [`uml/AudioNorte.puml`](uml/AudioNorte.puml).
