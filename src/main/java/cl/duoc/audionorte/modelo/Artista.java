@@ -1,13 +1,15 @@
 package cl.duoc.audionorte.modelo;
 
+import cl.duoc.audionorte.validaciones.ValidacionException;
+
 public class Artista {
-    private String codigo;
+    private final String codigo;
     private String nombre;
     private String correo;
 
 
     public Artista(String codigo, String nombre, String correo) {
-        if(!validarCodigo(codigo)) throw new IllegalArgumentException("Codigo formato invalido!!");
+        if(!validarCodigo(codigo)) throw new ValidacionException("Codigo formato invalido!!");
         this.codigo=codigo;
         setNombre(nombre);
         setCorreo(correo);
@@ -28,22 +30,22 @@ public class Artista {
 
     // setters con validaciones
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) throw new IllegalArgumentException("Ingrese nombre!!");
+        if (nombre == null
+                || nombre.isBlank()) throw new ValidacionException("Ingrese nombre!!");
         this.nombre=nombre;
     }
 
+    //Ver si se puede mejorar la validacion del (@, .com) mas adelante
+    //Por que se podria poner @. y igual lo validaria correcto :/
     public void setCorreo(String correo) {
-        if(!validarCorreo(correo)) throw new IllegalArgumentException("Correo invalido en formato!!");
+        if(correo == null ||
+                correo.isBlank() ||
+                !correo.contains("@")
+                || !correo.contains(".")) throw new ValidacionException("Correo formato invalido!!");
         this.correo=correo;
     }
 
 
-    //Esto valida el formato del correo!!
-    // el matches ya retorna un true si se cumple la condicion
-    // el elevado : inicio de la experion, el $ termino de la expresion!!
-    private boolean validarCorreo(String correo){
-        return correo != null && correo.matches("^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$");
-    }
 
     //[0-9] Valida que ocupe numeros del 0 al 9
     //{4} valida que sean 4 numeros

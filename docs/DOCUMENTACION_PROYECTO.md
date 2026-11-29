@@ -95,6 +95,12 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, CSS propio y 
 - `Artista` ya valida código `ENT-####`, nombre y correo.
 - La compilación Maven quedó pendiente por falta de resolución local de dependencias antiguas; se verificará nuevamente al disponer del entorno Maven completo.
 
+### 2026-11-29 Modelo ampliado y Java 21
+
+- Se agregaron `ValidacionException`, `Resumible`, `Grabacion` y `Mezcla`.
+- Se actualizaron `Artista` y `OrdenAudio` para usar la excepción de validación y completar las reglas de los subtipos.
+- Se configuró el `maven-compiler-plugin` para compilar con Java 21.
+
 ### 2026-11-28 Análisis del caso AudioNorte
 
 - Se reemplazó el estado pendiente por el caso de negocio definitivo AudioNorte.
