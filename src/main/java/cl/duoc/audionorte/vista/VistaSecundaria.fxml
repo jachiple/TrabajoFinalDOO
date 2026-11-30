@@ -4,7 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="580.0" prefWidth="520.0" style="-fx-background-color: #FAF6F2;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.audionorte.controller.FormularioSolicitudController">
+<BorderPane prefHeight="580.0" prefWidth="520.0" style="-fx-background-color: #FAF6F2;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.audionorte.controller.ControllerSecundario">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #2B1E19;">
