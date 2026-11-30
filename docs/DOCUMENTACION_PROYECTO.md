@@ -101,6 +101,14 @@ La aplicación usará JavaFX, FXML, `TableView`, `ObservableList`, CSS propio y 
 - Se actualizaron `Artista` y `OrdenAudio` para usar la excepción de validación y completar las reglas de los subtipos.
 - Se configuró el `maven-compiler-plugin` para compilar con Java 21.
 
+### 2026-11-29 Persistencia inicial
+
+- Se agregaron `ConexionMySQL`, `ArtistaDAO`, `OrdenAudioDAO` y `OrdenAudioMySQLDAO`.
+- Se incorporaron `PersistenciaException` y la excepción de validación del paquete de persistencia.
+- El DAO de órdenes usa `PreparedStatement`, reconstruye `Grabacion` o `Mezcla` y traduce errores SQL a `PersistenciaException`.
+- La conexión mantiene las credenciales vacías hasta configurar el entorno de base de datos; no se incorporaron secretos.
+- La compilación directa del código Java del dominio y persistencia pasó con `javac --release 21`.
+
 ### 2026-11-28 Análisis del caso AudioNorte
 
 - Se reemplazó el estado pendiente por el caso de negocio definitivo AudioNorte.
