@@ -65,9 +65,9 @@ public class AudioNorteRepository {
             //Revisamos si la orden contiene parte del codigo o nombre del artista
             //EJ: busqueda = AUD-000   y (Orden codigo = AUD-0001) se hace el match de datos
             if(orden.getCodigo().toLowerCase().contains(busqueda) ||
-                    orden.getArtista().getNombre().toLowerCase().contains(busqueda));
-
-            resultado.add(orden);
+                    orden.getArtista().getNombre().toLowerCase().contains(busqueda)) {
+                resultado.add(orden);
+            }
         }
 
         return resultado;
