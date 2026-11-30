@@ -50,16 +50,47 @@ public class AudioNorteRepository {
         return new ArrayList<>(ordenes);
     }
 
-    public List<OrdenAudio> buscarOrdenes(String criterio) {
-        return null;
+    public List<OrdenAudio> buscarOrdenes(String busqueda) {
+        if(busqueda == null || busqueda.isBlank()){
+            return  listarOrdenes();
+        }
+        List<OrdenAudio> resultado = new ArrayList<OrdenAudio>();
+        busqueda = busqueda.toLowerCase().trim(); // se limpia el string y se transforma a minuscula
+
+        for (OrdenAudio orden : listarOrdenes()){
+            //Revisamos si la orden contiene parte del codigo o nombre del artista
+            //EJ: busqueda = AUD-000   y (Orden codigo = AUD-0001) se hace el match de datos
+            if(orden.getCodigo().toLowerCase().contains(busqueda) ||
+                    orden.getArtista().getNombre().toLowerCase().contains(busqueda)) {
+                resultado.add(orden);
+            }
+        }
+        return resultado;
     }
 
     public void actualizarOrden(OrdenAudio orden) {
-
+        if (orden== null) {
+            throw new ValidacionException("ERROR! La orden a actualizar no puede ser nula.");
+        }
+        ordenAudioDAO.actualizar(orden);
+        ordenes.clear();
+        ordenes.addAll(ordenAudioDAO.listarOrdenes());
     }
 
     public void eliminarOrden(String codigo) {
-
+        OrdenAudio encontrada = null;
+        for (OrdenAudio orden : ordenes) {
+            if (orden.getCodigo().equalsIgnoreCase(codigo)) {
+                encontrada = orden;
+                break;
+            }
+        }
+        if (encontrada != null) {
+            ordenAudioDAO.eliminar(encontrada.getId());
+            ordenes.remove(encontrada);
+        } else {
+            throw new ValidacionException("No se encontró la orden con código: " + codigo);
+        }
     }
 
     public void avanzarEstado(String codigo) {
@@ -96,7 +127,7 @@ public class AudioNorteRepository {
     public long obtenerValorTotal() {
         long total = 0;  //Se usa long porque permites más numeros que un int
         for (OrdenAudio orden : listarOrdenes()) {
-            total += orden.calcularValor(); 
+            total += orden.calcularValor();
         }
         return total;
     }
