@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.modelo;
 
-import cl.duoc.audionorte.validaciones.ValidacionException;
+import cl.duoc.audionorte.excepciones.ValidacionException;
 
 public abstract class OrdenAudio {
     private int id;
@@ -95,12 +95,12 @@ public abstract class OrdenAudio {
 
 
     //METODOS
-    public void avanzarEstado() {
-        if(this.estadoOrden.equals("PENDIENTE")){
+    public void avanzarEstado(){
+        if("PENDIENTE".equals(estadoOrden)){
             this.estadoOrden="EN_PROCESO";
-        } else if (this.estadoOrden.equals("EN_PROCESO")) {
+        } else if ("EN_PROCESO".equals(estadoOrden)) {
             this.estadoOrden="FINALIZADA";
-        } else throw new IllegalStateException("Orden ya esta finalizada!!");
+        }else throw new IllegalStateException("Orden ya esta finalizada");
     }
 
     public abstract double calcularValor();
