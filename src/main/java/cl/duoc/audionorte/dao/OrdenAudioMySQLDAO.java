@@ -128,8 +128,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
     public void insertar(OrdenAudio orden) {
 
         String sql ="INSERT INTO orden_audio "+
-                "(id_tipo, codigo, descripcion, cantidad_sesiones, " +
-                "estado_orden, codigo_artista, formato, pistas, genero, entrega) "+
+                "(id_tipo, codigo, descripcion, cantidad_sesiones, estado_orden, codigo_artista, formato, pistas, genero, entrega) "+
                 "VALUES (?,?,?,?,?,?,?,?,?,?)";
 
         try (Connection c = ConexionMySQL.getConnection();
@@ -169,9 +168,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
     public void actualizar(OrdenAudio orden) {
 
         String sql = "UPDATE orden_audio SET " +
-                "id_tipo=?, descripcion=?, cantidad_sesiones=?, " +
-                "estado_orden=?, codigo_artista=?, formato=?, " +
-                "pistas=?, genero=?, entrega=? "+
+                "id_tipo=?, descripcion=?, cantidad_sesiones=?, estado_orden=?, codigo_artista=?, formato=?, pistas=?, genero=?, entrega=? "+
                 "WHERE id=?";
 
         try (Connection c = ConexionMySQL.getConnection();
