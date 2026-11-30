@@ -8,5 +8,4 @@ public interface ArtistaDAO {
     //no es necesario editar ni eliminar los artistas
     List<Artista> listarArtistas();
     void insertar(Artista artista);
-    void eliminar(String codigo);
 }
