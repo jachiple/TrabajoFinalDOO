@@ -51,14 +51,10 @@ public class AudioNorteRepository {
     }
 
     public List<OrdenAudio> buscarOrdenes(String busqueda) {
-
-
         if(busqueda == null || busqueda.isBlank()){
             return  listarOrdenes();
         }
-
         List<OrdenAudio> resultado = new ArrayList<OrdenAudio>();
-
         busqueda = busqueda.toLowerCase().trim(); // se limpia el string y se transforma a minuscula
 
         for (OrdenAudio orden : listarOrdenes()){
@@ -69,20 +65,60 @@ public class AudioNorteRepository {
                 resultado.add(orden);
             }
         }
-
         return resultado;
-
     }
 
     public void actualizarOrden(OrdenAudio orden) {
-
+        if (orden== null) {
+            throw new ValidacionException("ERROR! La orden a actualizar no puede ser nula.");
+        }
+        ordenAudioDAO.actualizar(orden);
+        ordenes.clear();
+        ordenes.addAll(ordenAudioDAO.listarOrdenes());
     }
 
     public void eliminarOrden(String codigo) {
-
+        OrdenAudio encontrada = null;
+        for (OrdenAudio orden : ordenes) {
+            if (orden.getCodigo().equalsIgnoreCase(codigo)) {
+                encontrada = orden;
+                break;
+            }
+        }
+        if (encontrada != null) {
+            ordenAudioDAO.eliminar(encontrada.getId());
+            ordenes.remove(encontrada);
+        } else {
+            throw new ValidacionException("No se encontró la orden con código: " + codigo);
+        }
     }
 
     public void avanzarEstado(String codigo) {
+
+        if(codigo == null || codigo.isBlank()){
+            throw new ValidacionException("ERROR! codigo invalido!!");
+        }
+
+        //Una flag :D
+        boolean encontrado = false;
+
+        for(OrdenAudio orden : listarOrdenes()) {
+            if (orden.getCodigo().equals(codigo)) {
+
+                orden.avanzarEstado();
+                ordenAudioDAO.actualizar(orden);
+                listarOrdenes();
+
+                //Si lo encuentra la bandera pasa a true y
+                //se rompe el ciclo
+                encontrado = true;
+                break;
+            }
+        }
+        if(!encontrado){
+            throw new ValidacionException("No se encontro la orden con codigo: "+codigo);
+        }
+
 
     }
 
@@ -106,7 +142,6 @@ public class AudioNorteRepository {
         artistas.clear();
         artistas.addAll(artistaDAO.listarArtistas());
         return new ArrayList<>(artistas);
-
     }
 
     public int obtenerCantidadTotal() {
