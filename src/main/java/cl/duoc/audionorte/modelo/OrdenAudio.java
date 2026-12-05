@@ -95,12 +95,12 @@ public abstract class OrdenAudio {
 
 
     //METODOS
-    public void avanzarEstado(){
-        if("PENDIENTE".equals(estadoOrden)){
+    public void avanzarEstado() {
+        if(this.estadoOrden.equals("PENDIENTE")){
             this.estadoOrden="EN_PROCESO";
-        } else if ("EN_PROCESO".equals(estadoOrden)) {
+        } else if (this.estadoOrden.equals("EN_PROCESO")) {
             this.estadoOrden="FINALIZADA";
-        }else throw new IllegalStateException("Orden ya esta finalizada");
+        } else throw new IllegalStateException("Orden ya esta finalizada!!");
     }
 
     public abstract double calcularValor();
