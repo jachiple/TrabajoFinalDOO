@@ -1,8 +1,8 @@
 package cl.duoc.audionorte.controller;
 
+import cl.duoc.audionorte.modelo.Artista;
 import cl.duoc.audionorte.modelo.Grabacion;
 import cl.duoc.audionorte.modelo.OrdenAudio;
-import javafx.scene.control.cell.PropertyValueFactory;
 
 public class OrdenFila {
     private final OrdenAudio orden;
@@ -11,6 +11,10 @@ public class OrdenFila {
         this.orden = orden;
     }
 
+
+    public OrdenAudio getOrden(){
+        return  this.orden;
+    }
     public String getCodigo(){
         return this.orden.getCodigo();
     }
@@ -19,8 +23,8 @@ public class OrdenFila {
         return this.orden instanceof Grabacion ? "Grabacion" : "Mezcla";
     }
 
-    public String getArtista(){
-        return this.orden.getArtista().getNombre();
+    public Artista getArtista(){
+        return this.orden.getArtista();
     }
 
     public String getEstado(){

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="670.0" style="-fx-background-color: #FAF6F2;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.audionorte.controller.VistaPrincipalController">
+   <top>
+      <HBox prefHeight="57.0" prefWidth="600.0" spacing="10.0" style="-fx-background-color: #2B1E19;" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Label prefHeight="32.0" prefWidth="189.0" text="♫ AudioNorte" textFill="#f5f2f2" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="30.0" top="10.0" />
+               </HBox.margin></Label>
+            <TextField fx:id="txtBuscar" onKeyReleased="#onBuscar" prefHeight="25.0" prefWidth="140.0" promptText="Buscar solicitud" style="-fx-background-color: #E8DDD2;">
+               <HBox.margin>
+                  <Insets bottom="10.0" top="15.0" />
+               </HBox.margin>
+            </TextField>
+            <Button mnemonicParsing="false" onAction="#onAvanzarEstado" prefHeight="0.0" prefWidth="130.0" text="Avanzar Estado">
+               <HBox.margin>
+                  <Insets top="15.0" />
+               </HBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#onRegistrar" prefHeight="25.0" prefWidth="150.0" text="Nueva Solicitud  (+)">
+               <HBox.margin>
+                  <Insets right="20.0" top="15.0" />
+               </HBox.margin></Button>
+         </children>
+         <padding>
+            <Insets right="10.0" />
+         </padding>
+      </HBox>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lblMensaje" prefHeight="47.0" prefWidth="169.0" text="Solicitudes Registradas" textFill="#2b1e19">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="250.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="16.0" />
+               </font></Label>
+            <TableView fx:id="tabla" prefHeight="270.0" prefWidth="650.0" style="-fx-background-color: E8DDD2;">
+              <columns>
+                  <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Codigo" />
+                  <TableColumn fx:id="colTipo" prefWidth="134.0" text="Tipo" />
+                  <TableColumn fx:id="colArtista" prefWidth="115.0" text="Artista" />
+                <TableColumn fx:id="colEstado" prefWidth="114.0" text="Estado" />
+                <TableColumn fx:id="colValor" prefWidth="136.0" text="Valor Calculado" />
+              </columns>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </TableView>
+            <HBox prefHeight="50.0" prefWidth="670.0">
+               <children>
+                  <Label fx:id="lblSolicitud" text="Total de Solicitudes:">
+                     <HBox.margin>
+                        <Insets right="70.0" />
+                     </HBox.margin></Label>
+                  <Label fx:id="lblTotal" text="Valor Total: ">
+                     <HBox.margin>
+                        <Insets right="70.0" />
+                     </HBox.margin></Label>
+                  <Button mnemonicParsing="false" onAction="#onEliminar" prefHeight="30.0" prefWidth="130.0" text="Eliminar">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin></Button>
+                  <Button mnemonicParsing="false" onAction="#onEditar" prefHeight="30.0" prefWidth="130.0" text="Editar" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" />
+               </padding>
+            </HBox>
+         </children></VBox>
+   </center>
+</BorderPane>
