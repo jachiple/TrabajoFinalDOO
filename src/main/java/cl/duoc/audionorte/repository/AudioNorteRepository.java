@@ -95,6 +95,31 @@ public class AudioNorteRepository {
 
     public void avanzarEstado(String codigo) {
 
+        if(codigo == null || codigo.isBlank()){
+            throw new ValidacionException("ERROR! codigo invalido!!");
+        }
+
+        //Una flag :D
+        boolean encontrado = false;
+
+        for(OrdenAudio orden : listarOrdenes()) {
+            if (orden.getCodigo().equals(codigo)) {
+
+                orden.avanzarEstado();
+                ordenAudioDAO.actualizar(orden);
+                listarOrdenes();
+
+                //Si lo encuentra la bandera pasa a true y
+                //se rompe el ciclo
+                encontrado = true;
+                break;
+            }
+        }
+        if(!encontrado){
+            throw new ValidacionException("No se encontro la orden con codigo: "+codigo);
+        }
+
+
     }
 
 
@@ -117,7 +142,6 @@ public class AudioNorteRepository {
         artistas.clear();
         artistas.addAll(artistaDAO.listarArtistas());
         return new ArrayList<>(artistas);
-
     }
 
     public int obtenerCantidadTotal() {
