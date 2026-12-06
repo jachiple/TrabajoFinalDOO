@@ -29,6 +29,7 @@ public class VistaPrincipalController {
 
     @FXML private Label lblTotal;
     @FXML private Label lblSolicitud;
+    @FXML private Label lblMensaje;
 
     private final AudioNorteRepository repository =
             new AudioNorteRepository();
@@ -65,34 +66,33 @@ public class VistaPrincipalController {
 
     private void actualizarIndicadores() {
         //INDICADORES : VALOR TOTAL, SOLICITUDES
-        this.lblSolicitud.setText("("+repository.obtenerCantidadTotal()+")");
-        this.lblTotal.setText("$"+this.repository.obtenerValorTotal());
+        this.lblSolicitud.setText(this.repository.obtenerCantidadTotal() + " solicitudes");
+        this.lblTotal.setText("$" + this.repository.obtenerValorTotal());
+
     }
 
     @FXML
-    private void onRegistrar() {
-        try {
+    public void onRegistrar() {
 
-            //Crea la nueva ventana
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/vista/vistaSecundaria.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
             Stage stage = new Stage();
 
-            //Carga el fxml de la vista secund y lo asgina al stage
-            stage.setScene(new Scene(FXMLLoader.load(
-                    getClass().getResource("/cl/duoc/audionorte/vistaSecundaria.fxml"))));
-
             stage.setTitle("-Nueva Orden-");
+            stage.setScene(scene);
 
-            //Bloquea la ventana principal.
             stage.initModality(Modality.APPLICATION_MODAL);
-
-            //Abre la ventana y espera que se cierre
             stage.showAndWait();
 
             actualizarTabla();
             actualizarIndicadores();
 
-        } catch (IOException e) {
-            throw new RuntimeException("Error al abrir la ventana", e);
+        } catch (Exception e) {
+            lblMensaje.setText("ERROR! " + e.getMessage());
         }
     }
 
@@ -112,17 +112,95 @@ public class VistaPrincipalController {
     }
 
     @FXML
-    private void onEditar() {
+    public void onEditar() {
 
+        OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
+
+        if("FINALIZADA".equals(seleccionado.getEstado())){
+            this.lblMensaje.setText("Orden no se puede editar");
+            return;
+        }
+        if (seleccionado == null) {
+            lblMensaje.setText("ERROR! Debe seleccionar una solicitud");
+            return;
+        }
+
+        if ("FINALIZADA".equals(seleccionado.getEstado())) {
+            lblMensaje.setText("ERROR! No se puede editar una orden finalizada");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/vista/vistaSecundaria.fxml"));
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loader.load()));
+
+            VistaSecundariaController controller = loader.getController();
+
+            controller.cargarOrden(seleccionado.getOrden());
+
+            stage.setTitle("-Editar Orden-");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+
+            actualizarTabla();
+            actualizarIndicadores();
+
+        } catch (Exception e) {
+            lblMensaje.setText("ERROR! " + e.getMessage());
+        }
     }
 
     @FXML
     private void onEliminar() {
 
+
+        OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
+
+
+        if("FINALIZADA".equals(seleccionado.getEstado())){
+            this.lblMensaje.setText("Orden no se puede eliminar");
+            return;
+        }
+
+        if ( seleccionado == null){
+            this.lblMensaje.setText("Seleccione un elemento de la tabla...");
+        }
+
+        try {
+            this.repository.eliminarOrden(seleccionado.getCodigo());
+
+            actualizarTabla();
+            actualizarIndicadores();
+
+            this.lblMensaje.setText("Orden eliminada con exito!!");
+        } catch (RuntimeException e) {
+            this.lblMensaje.setText("ERROR! al eliminar orden "+e.getMessage() );
+        }
     }
 
     @FXML
     private void onAvanzarEstado() {
 
+        OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
+
+        if(seleccionado==null){
+            this.lblMensaje.setText("Seleccione un elemento de la tabla...");
+            return;
+        }
+
+        try {
+
+            this.repository.avanzarEstado(seleccionado.getCodigo());
+
+            actualizarTabla();
+            actualizarIndicadores();
+
+            this.lblMensaje.setText("Estado actualizado correctamente!!");
+        } catch (RuntimeException e) {
+            this.lblMensaje.setText("ERROR! al avanzar estado de orden "+ e.getMessage());
+        }
     }
 }
