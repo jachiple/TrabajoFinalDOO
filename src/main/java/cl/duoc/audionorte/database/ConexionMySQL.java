@@ -8,9 +8,9 @@ import java.sql.SQLException;
 
 public class ConexionMySQL {
 
-    private static final String URL = "";
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
+    private static final String URL = "jdbc:mysql://localhost:3306/audionorte";
+    private static final String USUARIO = "admin_audionorte";
+    private static final String CLAVE = "audioNorte2026";
 
     private ConexionMySQL(){}
 
