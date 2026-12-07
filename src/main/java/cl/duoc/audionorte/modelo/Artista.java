@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.modelo;
 
-import cl.duoc.audionorte.validaciones.ValidacionException;
+import cl.duoc.audionorte.excepciones.ValidacionException;
 
 public class Artista {
     private final String codigo;
@@ -51,5 +51,13 @@ public class Artista {
     //{4} valida que sean 4 numeros
     private boolean validarCodigo(String codigo){
         return codigo != null && codigo.matches("ENT-[0-9]{4}");
+    }
+
+    //Con esto definimos como se va a ver el nombre del artista en el formulario
+    //Lee directamente el nombre registrado
+
+    @Override
+    public String toString() {
+        return this.nombre;
     }
 }

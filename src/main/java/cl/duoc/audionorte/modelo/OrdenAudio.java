@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.modelo;
 
-import cl.duoc.audionorte.validaciones.ValidacionException;
+import cl.duoc.audionorte.excepciones.ValidacionException;
 
 public abstract class OrdenAudio {
     private int id;
@@ -10,9 +10,8 @@ public abstract class OrdenAudio {
     private Artista artista;
 
 
-
     protected OrdenAudio(String codigo, String descripcion, int cantidadSesiones, Artista artista) {
-        if (!validarCodigo(codigo)) throw new ValidacionException("Codigo con formato invalido!!");
+        if (!validarCodigo(codigo)) throw new ValidacionException("Formato de codigo [AUD-XXXX].");
         this.codigo = codigo;
 
         setEstadoOrden("PENDIENTE");
@@ -53,18 +52,18 @@ public abstract class OrdenAudio {
     }
 
     private void setEstadoOrden(String estadoOrden) {
-        if(estadoOrden ==null ||
+        if (estadoOrden == null ||
                 !estadoOrden.equals("PENDIENTE") &&
-                !estadoOrden.equals("EN_PROCESO")&&
-                !estadoOrden.equals("FINALIZADA")){
+                        !estadoOrden.equals("EN_PROCESO") &&
+                        !estadoOrden.equals("FINALIZADA")) {
             throw new ValidacionException("Estado de orden invalido!!");
         }
-        this.estadoOrden=estadoOrden;
+        this.estadoOrden = estadoOrden;
     }
 
     public void setDescripcion(String descripcion) {
         //Esto es para que no se pueda modificar si ya esta finalizada
-        if(this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
+        if (this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
         if (descripcion == null || descripcion.isBlank()) {
             throw new ValidacionException("Descripcion obligatoria.");
         }
@@ -72,22 +71,22 @@ public abstract class OrdenAudio {
     }
 
     public void setCantidadSesiones(int cantidadSesiones) {
-        if(this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
+        if (this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
         if (cantidadSesiones > 100 || cantidadSesiones < 1) {
-            throw new ValidacionException("Cantidad de sesiones invalida.");
+            throw new ValidacionException("Sesiones debe ser entre (1-100).");
         }
         this.cantidadSesiones = cantidadSesiones;
     }
 
     public void setArtista(Artista artista) {
-        if(this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
+        if (this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
         if (artista == null) throw new ValidacionException("Artista invalido!!");
         this.artista = artista;
     }
 
     //VALIDACION
     private boolean validarCodigo(String codigo) {
-        if (codigo != null && codigo.matches("AUD-[0-9]{4}")){
+        if (codigo != null && codigo.matches("AUD-[0-9]{4}")) {
             return true;
         }
         return false;
@@ -96,11 +95,11 @@ public abstract class OrdenAudio {
 
     //METODOS
     public void avanzarEstado() {
-        if(this.estadoOrden.equals("PENDIENTE")){
-            this.estadoOrden="EN_PROCESO";
-        } else if (this.estadoOrden.equals("EN_PROCESO")) {
-            this.estadoOrden="FINALIZADA";
-        } else throw new IllegalStateException("Orden ya esta finalizada!!");
+        if ("PENDIENTE".equals(estadoOrden)) {
+            this.estadoOrden = "EN_PROCESO";
+        } else if ("EN_PROCESO".equals(estadoOrden)) {
+            this.estadoOrden = "FINALIZADA";
+        } else throw new IllegalStateException("Orden ya esta finalizada");
     }
 
     public abstract double calcularValor();

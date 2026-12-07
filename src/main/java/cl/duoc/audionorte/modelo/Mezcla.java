@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.modelo;
 
-import cl.duoc.audionorte.validaciones.ValidacionException;
+import cl.duoc.audionorte.excepciones.ValidacionException;
 
 public final class Mezcla extends OrdenAudio implements Resumible {
     private String genero, entrega;
