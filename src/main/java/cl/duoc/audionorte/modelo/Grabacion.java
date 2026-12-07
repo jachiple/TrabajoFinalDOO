@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.modelo;
 
-import cl.duoc.audionorte.validaciones.ValidacionException;
+import cl.duoc.audionorte.excepciones.ValidacionException;
 
 public final class Grabacion extends OrdenAudio implements Resumible {
     private int pistas;
@@ -27,7 +27,7 @@ public final class Grabacion extends OrdenAudio implements Resumible {
 
     public void setPistas(int pistas) {
         if(this.getEstadoOrden().equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
-        if(pistas >500 ||pistas <1) throw new ValidacionException("Cantidad de pistas invalida!!");
+        if(pistas >500 ||pistas <1) throw new ValidacionException("Pistas deben ser entre (1-500).");
         this.pistas=pistas;
     }
 
