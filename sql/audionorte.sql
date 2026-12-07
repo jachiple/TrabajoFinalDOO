@@ -46,14 +46,14 @@ CREATE TABLE orden_audio (
         FOREIGN KEY (codigo_artista)
         REFERENCES artista (codigo),
     CONSTRAINT ck_orden_audio_sesiones
-        CHECK (cantidad_sesiones > 0),
+        CHECK (cantidad_sesiones BETWEEN 1 AND 100),
     CONSTRAINT ck_orden_audio_pistas
         CHECK (pistas BETWEEN 1 AND 500)
 );
 
 INSERT INTO tipos_orden (id_tipo, descripcion)
 VALUES
-(1, 'Grabación'),
+(1, 'Grabacion'),
 (2, 'Mezcla');
 
 -- Datos ficticios para poblar tablas
