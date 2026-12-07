@@ -39,9 +39,9 @@
    <center>
       <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="lblMensaje" prefHeight="47.0" prefWidth="169.0" text="Solicitudes Registradas" textFill="#2b1e19">
+            <Label fx:id="lblMensaje" alignment="CENTER" contentDisplay="CENTER" prefHeight="28.0" prefWidth="643.0" text="Solicitudes Registradas" textFill="#2b1e19">
                <VBox.margin>
-                  <Insets bottom="10.0" left="250.0" />
+                  <Insets bottom="10.0" left="10.0" />
                </VBox.margin>
                <font>
                   <Font size="16.0" />

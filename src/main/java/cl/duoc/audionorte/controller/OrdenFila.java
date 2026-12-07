@@ -23,8 +23,8 @@ public class OrdenFila {
         return this.orden instanceof Grabacion ? "Grabacion" : "Mezcla";
     }
 
-    public Artista getArtista(){
-        return this.orden.getArtista();
+    public String getArtista(){
+        return this.orden.getArtista().getNombre();
     }
 
     public String getEstado(){

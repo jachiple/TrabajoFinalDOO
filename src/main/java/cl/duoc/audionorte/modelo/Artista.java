@@ -9,7 +9,7 @@ public class Artista {
 
 
     public Artista(String codigo, String nombre, String correo) {
-        if(!validarCodigo(codigo)) throw new ValidacionException("Codigo formato invalido!!");
+        if (!validarCodigo(codigo)) throw new ValidacionException("Formato de codigo [ENT-XXXX].");
         this.codigo=codigo;
         setNombre(nombre);
         setCorreo(correo);
@@ -49,7 +49,18 @@ public class Artista {
 
     //[0-9] Valida que ocupe numeros del 0 al 9
     //{4} valida que sean 4 numeros
-    private boolean validarCodigo(String codigo){
-        return codigo != null && codigo.matches("ENT-[0-9]{4}");
+    private boolean validarCodigo(String codigo) {
+        if (codigo != null && codigo.matches("ENT-[0-9]{4}")){
+            return true;
+        }
+        return false;
+    }
+
+    //Con esto definimos como se va a ver el nombre del artista en el formulario
+    //Lee directamente el nombre registrado
+
+    @Override
+    public String toString() {
+        return this.nombre;
     }
 }

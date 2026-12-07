@@ -36,7 +36,7 @@ public class AudioNorteRepository {
         }
         for (OrdenAudio existente : ordenes) {
             if (existente.getCodigo().equalsIgnoreCase(orden.getCodigo())) {
-                throw new ValidacionException("ERROR! Ya existe una orden con ese codigo: " + orden.getCodigo());
+                throw new ValidacionException("Ya existe una orden con ese codigo: " + orden.getCodigo());
             }
         }
         ordenAudioDAO.insertar(orden);
@@ -69,8 +69,8 @@ public class AudioNorteRepository {
     }
 
     public void actualizarOrden(OrdenAudio orden) {
-        if (orden== null) {
-            throw new ValidacionException("ERROR! La orden a actualizar no puede ser nula.");
+        if (orden == null){
+            throw new ValidacionException("ERROR! orden invalida");
         }
         ordenAudioDAO.actualizar(orden);
         ordenes.clear();
@@ -96,7 +96,7 @@ public class AudioNorteRepository {
     public void avanzarEstado(String codigo) {
 
         if(codigo == null || codigo.isBlank()){
-            throw new ValidacionException("ERROR! codigo invalido!!");
+            throw new ValidacionException("ERROR! codigo invalido.");
         }
 
         //Una flag :D
@@ -154,6 +154,16 @@ public class AudioNorteRepository {
             total += orden.calcularValor();
         }
         return total;
+    }
+
+    public boolean existeOrden(OrdenAudio orden){
+
+        for(OrdenAudio o : listarOrdenes()){
+            if (o.getCodigo().equals(orden.getCodigo())){
+                return true;
+            }
+        }
+        return false;
     }
 
 }

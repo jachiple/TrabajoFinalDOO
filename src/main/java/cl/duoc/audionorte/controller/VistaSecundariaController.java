@@ -22,34 +22,46 @@ public class VistaSecundariaController {
     // Titulo del formulario
     @FXML
     private Label lblTituloFormulario;
-    @FXML private TextField txtSesiones;
-    @FXML private TextField txtCodigo;
-    @FXML private TextField txtCodigoArtista;
-    @FXML private TextField txtNombreArtista;
-    @FXML private TextField txtCorreoArtista;
-
+    @FXML
+    private TextField txtSesiones;
+    @FXML
+    private TextField txtCodigo;
+    @FXML
+    private TextField txtCodigoArtista;
+    @FXML
+    private TextField txtNombreArtista;
+    @FXML
+    private TextField txtCorreoArtista;
 
 
     // Datos de la solicitud
-    @FXML private ComboBox<String> cmbTipoSolicitud;
-    @FXML private ComboBox<String> cmbEstado;
+    @FXML
+    private ComboBox<String> cmbTipoSolicitud;
+    @FXML
+    private ComboBox<String> cmbEstado;
 
     // Datos del artista
-    @FXML private ComboBox<Artista> cmbArtista;
-    @FXML private CheckBox chkNuevoArtista;
+    @FXML
+    private ComboBox<Artista> cmbArtista;
+    @FXML
+    private CheckBox chkNuevoArtista;
 
     // Datos de Grabacion
-    @FXML private ComboBox<String> cmbFormato;
-    @FXML private TextField txtPistas;
+    @FXML
+    private ComboBox<String> cmbFormato;
+    @FXML
+    private TextField txtPistas;
     // Datos de Mezcla
-    @FXML private ComboBox<String> cmbGenero;
-    @FXML private ComboBox<String> cmbEntrega;
+    @FXML
+    private ComboBox<String> cmbGenero;
+    @FXML
+    private ComboBox<String> cmbEntrega;
 
     private OrdenAudio ordenEditar;
     private final AudioNorteRepository repository = new AudioNorteRepository();
 
     @FXML
-    public void initialize(){
+    public void initialize() {
         this.cmbTipoSolicitud.getItems().addAll("Grabacion", "Mezcla");
         this.cmbEstado.getItems().addAll("PENDIENTE", "EN_PROCESO");
         cargarArtistas();
@@ -57,6 +69,9 @@ public class VistaSecundariaController {
         this.cmbGenero.getItems().addAll("Voz", "Instrumental");
         this.cmbEntrega.getItems().addAll("Digital", "Masterizada");
         limpiarFormulario();
+        this.txtCodigoArtista.setDisable(true);
+        this.txtNombreArtista.setDisable(true);
+        this.txtCorreoArtista.setDisable(true);
     }
 
     @FXML
@@ -90,24 +105,38 @@ public class VistaSecundariaController {
     }
 
     @FXML
-    public void cancelar(){
+    public void cancelar() {
         Stage stage = (Stage) this.cmbTipoSolicitud.getScene().getWindow();
 
         stage.close();
     }
 
     @FXML
-    public void guardarSolicitud(){
+    public void guardarSolicitud() {
         try {
 
             //ORDEN
             String tipo = this.cmbTipoSolicitud.getValue();
+
+            if (tipo == null) {
+                this.lblTituloFormulario.setText("Ingrese tipo de orden.");
+                return;
+            }
+
             String codigo = this.txtCodigo.getText().trim();
+
+            if (codigo == null) {
+                this.lblTituloFormulario.setText("Ingrese codigo.");
+            }
+
             int sesiones;
             try {
                 sesiones = Integer.parseInt(this.txtSesiones.getText().trim());
+                if (sesiones <= 0) {
+                    this.lblTituloFormulario.setText("Sesiones deben ser mayor a igual a 0.");
+                }
             } catch (NumberFormatException e) {
-                this.lblTituloFormulario.setText("ERROR! sesiones debe ser mayor o igual a 1");
+                this.lblTituloFormulario.setText("ERROR! sesiones debe ser un numero");
                 return;
             }
             String estado = this.cmbEstado.getValue();
@@ -115,27 +144,53 @@ public class VistaSecundariaController {
 
             //Artista
             Artista artista;
-            if(this.chkNuevoArtista.isSelected()){
+            if (this.chkNuevoArtista.isSelected()) {
                 String codigoArtista = this.txtCodigoArtista.getText().trim();
+
+                if (codigoArtista == null) {
+                    this.lblTituloFormulario.setText("Ingrese codigo de artista.");
+                    return;
+                }
                 String nombreArtista = this.txtNombreArtista.getText().trim();
+
+                if (nombreArtista == null) {
+                    this.lblTituloFormulario.setText("Ingrese nombre de artista.");
+                    return;
+                }
                 String correoArtista = this.txtCorreoArtista.getText().trim();
+
+                if (correoArtista == null) {
+                    this.lblTituloFormulario.setText("Ingrese correo de artista.");
+                    return;
+                }
 
                 artista = new Artista(codigoArtista, nombreArtista, correoArtista);
                 this.repository.registrarArtista(artista);
-            }else {
+            } else {
+                this.txtCodigoArtista.setDisable(true);
+                this.txtNombreArtista.setDisable(true);
+                this.txtCorreoArtista.setDisable(true);
                 artista = this.cmbArtista.getValue();
             }
 
-            OrdenAudio orden = null;
+            OrdenAudio orden;
             if ("Grabacion".equals(tipo)) {
 
                 String formato = this.cmbFormato.getValue();
 
+                if (formato == null) {
+                    this.lblTituloFormulario.setText("Ingrese formato.");
+                    return;
+                }
+
                 int pistas;
                 try {
                     pistas = Integer.parseInt(txtPistas.getText().trim());
+                    if (pistas <= 0) {
+                        this.lblTituloFormulario.setText("Pistas deben ser mayor o igual a 1.");
+                    }
                 } catch (NumberFormatException e) {
-                    this.lblTituloFormulario.setText("ERROR! pistas debe ser mayor o igual 1");
+                    this.lblTituloFormulario.setText("ERROR! pistas debe un numero");
                     return;
                 }
                 orden = new Grabacion(codigo, tipo, sesiones, artista, formato, pistas);
@@ -143,24 +198,39 @@ public class VistaSecundariaController {
             } else if ("Mezcla".equals(tipo)) {
 
                 String genero = this.cmbGenero.getValue();
+                if (genero == null) {
+                    this.lblTituloFormulario.setText("Ingrese genero.");
+                    return;
+                }
                 String entrega = this.cmbEntrega.getValue();
 
+                if (entrega == null) {
+                    this.lblTituloFormulario.setText("Ingrese tipo de entrega.");
+                    return;
+                }
+
                 orden = new Mezcla(codigo, tipo, sesiones, artista, genero, entrega);
-            }else this.lblTituloFormulario.setText("ERROR! tipo de orden invalido");
+            } else {
+                this.lblTituloFormulario.setText("ERROR! tipo de orden invalido");
+                return;
+            }
+
+            if (this.repository.existeOrden(orden)) {
+                this.repository.actualizarOrden(orden);
+            } else {
+                this.repository.registrarOrden(orden);
+            }
 
             /////////////////////////
-            this.repository.registrarOrden(orden);
-            this.lblTituloFormulario.setText("Orden registrada con exito!!");
+            this.lblTituloFormulario.setText("¡¡Orden guardada con exito!!");
             limpiarFormulario();
             Stage stage = (Stage) this.cmbTipoSolicitud.getScene().getWindow();
             stage.close();
 
         } catch (RuntimeException e) {
-            this.lblTituloFormulario.setText("ERROR! al registrar solicitud");
+            this.lblTituloFormulario.setText("ERROR! al registrar solicitud: " + e.getMessage());
         }
     }
-
-
 
 
     //AUXIALIARES
@@ -173,12 +243,13 @@ public class VistaSecundariaController {
 
         this.txtCodigo.setText(orden.getCodigo());
         this.txtCodigo.setEditable(false);
+        this.txtCodigo.setDisable(true);
 
         this.txtSesiones.setText(
                 String.valueOf(orden.getCantidadSesiones()));
 
         this.cmbEstado.setValue(orden.getEstadoOrden());
-        this.cmbEstado.setDisable(true);
+        this.cmbEstado.setDisable(false);
 
         this.cmbArtista.setValue(orden.getArtista());
         this.chkNuevoArtista.setSelected(false);
@@ -222,25 +293,25 @@ public class VistaSecundariaController {
 
     @FXML
     private void checkNuevoArtista() {
+        boolean nuevo = this.chkNuevoArtista.isSelected();
 
-        boolean nuevo = chkNuevoArtista.isSelected();
-
-        cmbArtista.setDisable(nuevo);
-
-        txtCodigoArtista.setDisable(!nuevo);
-        txtNombreArtista.setDisable(!nuevo);
-        txtCorreoArtista.setDisable(!nuevo);
+        this.txtCodigoArtista.setDisable(!nuevo);
+        this.txtNombreArtista.setDisable(!nuevo);
+        this.txtCorreoArtista.setDisable(!nuevo);
+        this.cmbArtista.setDisable(nuevo);
+        this.cmbArtista.setValue(null);
     }
 
 
-
-    private void cargarArtistas(){
+    private void cargarArtistas() {
         try {
-            for (Artista artista : repository.listarArtistas()){
+            for (Artista artista : repository.listarArtistas()) {
                 this.cmbArtista.getItems().add(artista);
             }
         } catch (RuntimeException e) {
-            this.lblTituloFormulario.setText("ERROR! al cargar artistas "+e.getMessage());
+            this.lblTituloFormulario.setText("ERROR! al cargar artistas " + e.getMessage());
         }
     }
+
+
 }

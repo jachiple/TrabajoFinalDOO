@@ -12,7 +12,7 @@ public abstract class OrdenAudio {
 
 
     protected OrdenAudio(String codigo, String descripcion, int cantidadSesiones, Artista artista) {
-        if (!validarCodigo(codigo)) throw new ValidacionException("Codigo con formato invalido!!");
+        if (!validarCodigo(codigo)) throw new ValidacionException("Formato de codigo [AUD-XXXX].");
         this.codigo = codigo;
 
         setEstadoOrden("PENDIENTE");
@@ -74,7 +74,7 @@ public abstract class OrdenAudio {
     public void setCantidadSesiones(int cantidadSesiones) {
         if(this.estadoOrden.equals("FINALIZADA")) throw new IllegalStateException("Orden ya esta finalizada!!");
         if (cantidadSesiones > 100 || cantidadSesiones < 1) {
-            throw new ValidacionException("Cantidad de sesiones invalida.");
+            throw new ValidacionException("Sesiones debe ser entre (1-100).");
         }
         this.cantidadSesiones = cantidadSesiones;
     }

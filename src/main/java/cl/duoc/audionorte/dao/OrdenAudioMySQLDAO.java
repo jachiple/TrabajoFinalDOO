@@ -169,7 +169,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
         String sql = "UPDATE orden_audio SET " +
                 "id_tipo=?, descripcion=?, cantidad_sesiones=?, estado_orden=?, codigo_artista=?, formato=?, pistas=?, genero=?, entrega=? "+
-                "WHERE id=?";
+                "WHERE codigo=?";
 
         try (Connection c = ConexionMySQL.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)
@@ -177,7 +177,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
 
             asignar(ps, orden);
-            ps.setInt(10, orden.getId());
+            ps.setString(10, orden.getCodigo());
 
             if(ps.executeUpdate() == 0) throw new PersistenciaException("Orden (id) no encontrada: "+orden.getId());
 
