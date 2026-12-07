@@ -8,19 +8,11 @@ import java.sql.SQLException;
 
 public class ConexionMySQL {
 
-    private static final String URL = obtenerConfiguracion(
-            "AUDIONORTE_DB_URL", "jdbc:mysql://localhost:3306/audionorte");
-    private static final String USUARIO = obtenerConfiguracion(
-            "AUDIONORTE_DB_USER", "admin_audionorte");
-    private static final String CLAVE = obtenerConfiguracion(
-            "AUDIONORTE_DB_PASSWORD", "");
+    private static final String URL = "jdbc:mysql://localhost:3306/audionorte";
+    private static final String USUARIO = "admin_audionorte";
+    private static final String CLAVE = "audioNorte2026";
 
     private ConexionMySQL(){}
-
-    private static String obtenerConfiguracion(String nombre, String valorPorDefecto) {
-        String valor = System.getenv(nombre);
-        return valor == null || valor.isBlank() ? valorPorDefecto : valor;
-    }
 
     public static Connection getConnection(){
         try {
