@@ -113,20 +113,16 @@ public class VistaPrincipalController {
 
     @FXML
     public void onEditar() {
-
         OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
 
-        if("FINALIZADA".equals(seleccionado.getEstado())){
-            this.lblMensaje.setText("Orden no se puede editar");
-            return;
-        }
-        if (seleccionado == null) {
-            lblMensaje.setText("ERROR! Debe seleccionar una solicitud");
+        if(seleccionado == null){
+            this.lblMensaje.setText("Seleccione una orden.");
             return;
         }
 
+
         if ("FINALIZADA".equals(seleccionado.getEstado())) {
-            lblMensaje.setText("ERROR! No se puede editar una orden finalizada");
+            lblMensaje.setText("No se puede editar una orden finalizada.");
             return;
         }
 
@@ -149,7 +145,7 @@ public class VistaPrincipalController {
             actualizarIndicadores();
 
         } catch (Exception e) {
-            lblMensaje.setText("ERROR! " + e.getMessage());
+            lblMensaje.setText("ERROR al cargar orden " + e.getMessage());
         }
     }
 
@@ -159,14 +155,14 @@ public class VistaPrincipalController {
 
         OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
 
-
-        if("FINALIZADA".equals(seleccionado.getEstado())){
-            this.lblMensaje.setText("Orden no se puede eliminar");
+        if (seleccionado == null) {
+            this.lblMensaje.setText("Seleccione una orden.");
             return;
         }
 
-        if ( seleccionado == null){
-            this.lblMensaje.setText("Seleccione un elemento de la tabla...");
+        if ("FINALIZADA".equals(seleccionado.getEstado())) {
+            this.lblMensaje.setText("Orden no se puede eliminar.");
+            return;
         }
 
         try {
@@ -175,9 +171,9 @@ public class VistaPrincipalController {
             actualizarTabla();
             actualizarIndicadores();
 
-            this.lblMensaje.setText("Orden eliminada con exito!!");
+            this.lblMensaje.setText("¡¡Orden eliminada con exito!!");
         } catch (RuntimeException e) {
-            this.lblMensaje.setText("ERROR! al eliminar orden "+e.getMessage() );
+
         }
     }
 
@@ -185,9 +181,13 @@ public class VistaPrincipalController {
     private void onAvanzarEstado() {
 
         OrdenFila seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if(seleccionado == null){
+            this.lblMensaje.setText("Seleccione una orden.");
+            return;
+        }
 
-        if(seleccionado==null){
-            this.lblMensaje.setText("Seleccione un elemento de la tabla...");
+        if("FINALIZADA".equals(seleccionado.getEstado())){
+            this.lblMensaje.setText("Orden ya esta finalizada.");
             return;
         }
 
@@ -198,7 +198,7 @@ public class VistaPrincipalController {
             actualizarTabla();
             actualizarIndicadores();
 
-            this.lblMensaje.setText("Estado actualizado correctamente!!");
+            this.lblMensaje.setText("¡¡Estado actualizado correctamente!!");
         } catch (RuntimeException e) {
             this.lblMensaje.setText("ERROR! al avanzar estado de orden "+ e.getMessage());
         }

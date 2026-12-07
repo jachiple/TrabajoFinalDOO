@@ -19,7 +19,7 @@ public class ArtistaMySQLDAO implements  ArtistaDAO{
         String nombre = rs.getString("nombre");
         String correo = rs.getString("correo");
 
-        Artista a;
+
         return new Artista(codigo, nombre, correo);
     }
 

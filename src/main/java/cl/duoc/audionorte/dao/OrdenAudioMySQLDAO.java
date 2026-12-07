@@ -12,15 +12,15 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
+public class OrdenAudioMySQLDAO implements OrdenAudioDAO {
 
     //METODOS DE APOYO:
-    private static final int TIPO_GRABACION=1;
-    private static final int TIPO_MEZCLA=2;
+    private static final int TIPO_GRABACION = 1;
+    private static final int TIPO_MEZCLA = 2;
 
-    private static int tipoId(OrdenAudio orden){
-        if(orden instanceof Grabacion) return TIPO_GRABACION;
-        if(orden instanceof Mezcla) return TIPO_MEZCLA;
+    private static int tipoId(OrdenAudio orden) {
+        if (orden instanceof Grabacion) return TIPO_GRABACION;
+        if (orden instanceof Mezcla) return TIPO_MEZCLA;
         throw new ValidacionException("Tipo de orden invalida!!");
     }
 
@@ -28,12 +28,12 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
         int tipo = rs.getInt("id_tipo");
 
-        String codigo=rs.getString("codigo");
+        String codigo = rs.getString("codigo");
         String descripcion = rs.getString("descripcion");
-        int cantidadSesiones =rs.getInt("cantidad_sesiones");
+        int cantidadSesiones = rs.getInt("cantidad_sesiones");
 
         //EL ESTADO DE LA ORDEN XQ COMIENZA COMO PENDIENTE AL CREARLA
-        String estadoOrden= rs.getString("estado_orden");
+        String estadoOrden = rs.getString("estado_orden");
 
         //DATOS DEL ARTISTA PARA EL CONSTRUCTOR
         String codigoArtista = rs.getString("codigo_artista");
@@ -41,7 +41,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
         String correoArtista = rs.getString("correo_artista");
 
         OrdenAudio orden;
-        if(tipo == TIPO_GRABACION){
+        if (tipo == TIPO_GRABACION) {
 
             String formato = rs.getString("formato");
             int pistas = rs.getInt("pistas");
@@ -54,7 +54,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
             orden = new Mezcla(codigo, descripcion, cantidadSesiones,
                     new Artista(codigoArtista, nombreArtista, correoArtista), genero, entrega);
 
-        }else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
+        } else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
 
 
         //LOGICA DE ESTO:
@@ -62,12 +62,12 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
         //SI VEMOS QUE ES EN_PROCESO SE AVANZA 1 VEZ PARA DARLE ESE ESTADO, SI ES FINALIZADA
         //SE AVANZA 2 VECES CON EL METODO PARA DARLE EL VALOR FINALIZADA
 
-        if("EN_PROCESO".equals(estadoOrden)){
-             orden.avanzarEstado();
+        if ("EN_PROCESO".equals(estadoOrden)) {
+            orden.avanzarEstado();
         } else if ("FINALIZADA".equals(estadoOrden)) {
             orden.avanzarEstado();
             orden.avanzarEstado();
-        }else if(!"PENDIENTE".equals(estadoOrden)){
+        } else if (!"PENDIENTE".equals(estadoOrden)) {
             //YA VALIDAMOS QUE PUEDE SER EN PROCESO O FINALIZADA,
             //SI TAMPOCO ES PENDIENTE TIRAMOS LA EXCEPCION
             //YA QUE NO FUE NINGUNO DE LOS 3...
@@ -77,7 +77,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
         return orden;
     }
 
-    private static void asignar(PreparedStatement ps , OrdenAudio orden)throws SQLException {
+    private static void asignar(PreparedStatement ps, OrdenAudio orden) throws SQLException {
 
         ps.setInt(1, tipoId(orden));
         ps.setString(2, orden.getDescripcion());
@@ -85,7 +85,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
         ps.setString(4, orden.getEstadoOrden());
         ps.setString(5, orden.getArtista().getCodigo());
 
-        if(orden instanceof  Grabacion){
+        if (orden instanceof Grabacion) {
             ps.setString(6, ((Grabacion) orden).getFormato());
             ps.setInt(7, ((Grabacion) orden).getPistas());
             ps.setNull(8, Types.VARCHAR);
@@ -95,7 +95,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
             ps.setNull(7, Types.NUMERIC);
             ps.setString(8, ((Mezcla) orden).getGenero());
             ps.setString(9, ((Mezcla) orden).getEntrega());
-        }else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
+        } else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
     }
 
 
@@ -105,21 +105,21 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
         List<OrdenAudio> lista = new ArrayList<OrdenAudio>();
 
-        String sql = "SELECT o.*, a.nombre AS nombre_artista, a.correo AS correo_artista "+
-                "FROM orden_audio o JOIN artista a "+
+        String sql = "SELECT o.*, a.nombre AS nombre_artista, a.correo AS correo_artista " +
+                "FROM orden_audio o JOIN artista a " +
                 "ON o.codigo_artista = a.codigo ORDER BY o.id";
 
         try (Connection c = ConexionMySQL.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()
-        ){
+        ) {
 
-            while(rs.next()){
+            while (rs.next()) {
                 lista.add(convertir(rs));
             }
 
         } catch (SQLException e) {
-            throw new PersistenciaException("ERROR al consultar ordenes en la BD!! "+e.getMessage(), e);
+            throw new PersistenciaException("ERROR al consultar ordenes en la BD!! " + e.getMessage(), e);
         }
         return lista;
     }
@@ -127,8 +127,8 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
     @Override
     public void insertar(OrdenAudio orden) {
 
-        String sql ="INSERT INTO orden_audio "+
-                "(id_tipo, codigo, descripcion, cantidad_sesiones, estado_orden, codigo_artista, formato, pistas, genero, entrega) "+
+        String sql = "INSERT INTO orden_audio " +
+                "(id_tipo, codigo, descripcion, cantidad_sesiones, estado_orden, codigo_artista, formato, pistas, genero, entrega) " +
                 "VALUES (?,?,?,?,?,?,?,?,?,?)";
 
         try (Connection c = ConexionMySQL.getConnection();
@@ -142,7 +142,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
             ps.setString(5, orden.getEstadoOrden());
             ps.setString(6, orden.getArtista().getCodigo());
 
-            if(orden instanceof  Grabacion){
+            if (orden instanceof Grabacion) {
                 ps.setString(7, ((Grabacion) orden).getFormato());
                 ps.setInt(8, ((Grabacion) orden).getPistas());
                 ps.setNull(9, Types.VARCHAR);
@@ -152,7 +152,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
                 ps.setNull(8, Types.INTEGER);
                 ps.setString(9, ((Mezcla) orden).getGenero());
                 ps.setString(10, ((Mezcla) orden).getEntrega());
-            }else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
+            } else throw new PersistenciaException("Tipo de orden invalida en la BD!!");
 
             if (ps.executeUpdate() == 0) {
                 throw new PersistenciaException("No se pudo insertar la orden!!");
@@ -160,7 +160,7 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
 
         } catch (SQLException e) {
-            throw new PersistenciaException("ERROR al insertar orden en la BD!! "+e.getMessage(), e);
+            throw new PersistenciaException("ERROR al insertar orden en la BD!! " + e.getMessage(), e);
         }
     }
 
@@ -168,8 +168,8 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
     public void actualizar(OrdenAudio orden) {
 
         String sql = "UPDATE orden_audio SET " +
-                "id_tipo=?, descripcion=?, cantidad_sesiones=?, estado_orden=?, codigo_artista=?, formato=?, pistas=?, genero=?, entrega=? "+
-                "WHERE id=?";
+                "id_tipo=?, descripcion=?, cantidad_sesiones=?, estado_orden=?, codigo_artista=?, formato=?, pistas=?, genero=?, entrega=? " +
+                "WHERE codigo=?";
 
         try (Connection c = ConexionMySQL.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)
@@ -177,12 +177,12 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
 
             asignar(ps, orden);
-            ps.setInt(10, orden.getId());
+            ps.setString(10, orden.getCodigo());
 
-            if(ps.executeUpdate() == 0) throw new PersistenciaException("Orden (id) no encontrada: "+orden.getId());
+            if (ps.executeUpdate() == 0) throw new PersistenciaException("Orden (id) no encontrada: " + orden.getId());
 
         } catch (SQLException e) {
-            throw new PersistenciaException("ERROR al actualizar orden en la BD!! "+e.getMessage(), e);
+            throw new PersistenciaException("ERROR al actualizar orden en la BD!! " + e.getMessage(), e);
         }
     }
 
@@ -191,15 +191,15 @@ public class OrdenAudioMySQLDAO implements OrdenAudioDAO{
 
         String sql = "DELETE FROM orden_audio WHERE id=?";
 
-        try (Connection  c= ConexionMySQL.getConnection();
+        try (Connection c = ConexionMySQL.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)
         ) {
 
             ps.setInt(1, id);
-            if(ps.executeUpdate() == 0) throw new PersistenciaException("Orden (id) no encontrada: "+id);
+            if (ps.executeUpdate() == 0) throw new PersistenciaException("Orden (id) no encontrada: " + id);
 
         } catch (SQLException e) {
-            throw new PersistenciaException("ERROR al eliminar orden de la BD!! "+e.getMessage(), e);
+            throw new PersistenciaException("ERROR al eliminar orden de la BD!! " + e.getMessage(), e);
         }
     }
 }
