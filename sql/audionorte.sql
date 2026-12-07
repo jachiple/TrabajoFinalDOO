@@ -53,5 +53,5 @@ CREATE TABLE orden_audio (
 
 INSERT INTO tipos_orden (id_tipo, descripcion)
 VALUES
-(1, 'Grabación'),
+(1, 'Grabacion'),
 (2, 'Mezcla');
