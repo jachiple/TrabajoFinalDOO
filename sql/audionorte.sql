@@ -46,12 +46,28 @@ CREATE TABLE orden_audio (
         FOREIGN KEY (codigo_artista)
         REFERENCES artista (codigo),
     CONSTRAINT ck_orden_audio_sesiones
-        CHECK (cantidad_sesiones BETWEEN 1 AND 100),
+        CHECK (cantidad_sesiones > 0),
     CONSTRAINT ck_orden_audio_pistas
         CHECK (pistas BETWEEN 1 AND 500)
 );
 
 INSERT INTO tipos_orden (id_tipo, descripcion)
 VALUES
-(1, 'Grabacion'),
+(1, 'Grabación'),
 (2, 'Mezcla');
+
+-- Datos ficticios para poblar tablas
+INSERT INTO artista (codigo, nombre, correo) VALUES
+                                                 ('ENT-0001', 'Bad Bunnycito', 'bunny@mail.cl'),
+                                                 ('ENT-0002', 'Karol Gata', 'karolg@mail.cl'),
+                                                 ('ENT-0003', 'Shakiro', 'shakiro@mail.cl'),
+                                                 ('ENT-0004', 'Daft Punky', 'daft@mail.cl');
+
+INSERT INTO orden_audio (
+    id_tipo, codigo, descripcion, cantidad_sesiones, estado_orden,
+    codigo_artista, formato, pistas, genero, entrega
+) VALUES
+      (1, 'AUD-0003', 'Grabacion', 2, 'PENDIENTE', 'ENT-0001', 'Mono', 10, NULL, NULL),
+      (2, 'AUD-0004', 'Mezcla', 3, 'PENDIENTE', 'ENT-0002', NULL, NULL, 'Instrumental', 'Masterizada'),
+      (1, 'AUD-0005', 'Grabacion', 4, 'PENDIENTE', 'ENT-0003', 'Estereo', 16, NULL, NULL),
+      (2, 'AUD-0006', 'Mezcla', 1, 'PENDIENTE', 'ENT-0004', NULL, NULL, 'Voz', 'Digital');
